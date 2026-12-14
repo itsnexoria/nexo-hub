@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>All Tags — Nexo Hub</title>
+  <meta name="description" content="Browse sites on Nexo Hub by tag — free, freemium, open-source, AI, security, streaming, and more. Find exactly what you're looking for."/>
+  <link rel="canonical" href="https://app.nexorealm.org/tag/"/>
+  <meta property="og:title" content="All Tags — Nexo Hub"/>
+  <meta property="og:description" content="Browse 677+ curated sites by tag — free tools, open-source software, AI apps, security tools, and more."/>
+  <meta property="og:image" content="https://app.nexorealm.org/assets/logo-512.png"/>
+  <meta property="og:image:alt" content="Nexo Hub Tags"/>
+  <meta name="theme-color" content="#7c5cfc"/>
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="/assets/logo-192.png"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://tiupkpabwuefclbrpaef.supabase.co"/>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="/nexo-prefs.js"></script>
+  <link rel="stylesheet" href="../style.css?v=20260716-5"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "All Tags — Nexo Hub",
+    "url": "https://app.nexorealm.org/tag/",
+    "description": "Browse curated websites on Nexo Hub organised by tag.",
+    "isPartOf": { "@type": "WebSite", "name": "Nexo Hub", "url": "https://app.nexorealm.org/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Nexo Hub", "item": "https://app.nexorealm.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Tags", "item": "https://app.nexorealm.org/tag/" }
+    ]
+  }
+  </script>
+  <style>
+    @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .tag-index-wrap { max-width:900px; margin:0 auto; padding:40px 24px 80px; position:relative; z-index:1; }
+    .tag-index-hero { margin-bottom:32px; animation:fadeUp .35s ease both; }
+    .tag-index-title { font-family:var(--font-d); font-size:clamp(1.6rem,4vw,2.2rem); font-weight:800; letter-spacing:-.03em; margin:0 0 8px; }
+    .tag-index-sub { font-size:.85rem; color:var(--text2); }
+    .tag-cloud { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag-pill {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:8px 16px; border-radius:100px; text-decoration:none; color:var(--text);
+      background:var(--surface); border:1px solid var(--border);
+      font-family:var(--font-m); font-size:.82rem; font-weight:600;
+      transition:border-color .18s, transform .15s; animation:fadeUp .35s ease both;
+    }
+    .tag-pill:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
+    .tag-pill-count { font-size:.68rem; color:var(--muted); background:var(--bg3); padding:1px 7px; border-radius:100px; font-weight:700; }
+    .loading-spin { display:inline-block; width:22px; height:22px; border:3px solid var(--border2); border-top-color:var(--accent); border-radius:50%; animation:spin .7s linear infinite; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Nexo Hub home">
+        <img src="/assets/logo.png" alt="Nexo Hub logo" class="logo-img" width="36" height="36" loading="eager" decoding="async"/>
+        <span class="logo-text">Nexo Hub</span>
+      </a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <a href="/" class="submit-nav-btn"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> Back to Hub</a>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon theme-icon-dark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-icon theme-icon-light" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg></span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span class="ham-bar"></span><span class="ham-bar"></span><span class="ham-bar"></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="nav-menu" id="mobileMenu" aria-hidden="true">
+    <div class="nav-menu-inner">
+      <nav class="nav-menu-links" aria-label="Site navigation">
+        <a href="/" class="nav-link"><i data-lucide="home" class="lucide-ico" aria-hidden="true"></i> Home</a>
+        <a href="/category/" class="nav-link"><i data-lucide="layout-grid" class="lucide-ico" aria-hidden="true"></i> Categories</a>
+        <a href="/tag/" class="nav-link nav-link--active"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> Tags</a>
+        <a href="/tools/" class="nav-link"><i data-lucide="wrench" class="lucide-ico" aria-hidden="true"></i> Web Tools</a>
+        <a href="/leaderboard/" class="nav-link"><i data-lucide="trophy" class="lucide-ico" aria-hidden="true"></i> Leaderboard</a>
+        <a href="/new/" class="nav-link"><i data-lucide="sparkles" class="lucide-ico" aria-hidden="true"></i> What's New</a>
+        <a href="/blog/" class="nav-link"><i data-lucide="newspaper" class="lucide-ico" aria-hidden="true"></i> Blog</a>
+        <a href="/contact/" class="nav-link"><i data-lucide="send" class="lucide-ico" aria-hidden="true"></i> Submit a Site</a>
+        <a href="/about/" class="nav-link"><i data-lucide="user" class="lucide-ico" aria-hidden="true"></i> About</a>
+        <a href="/settings/" class="nav-link"><i data-lucide="settings" class="lucide-ico" aria-hidden="true"></i> Settings</a>
+      </nav>
+      <div class="nav-menu-footer"><span>Nexo Hub by <code>Nexus</code></span></div>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main class="tag-index-wrap" id="main-content">
+    <div class="tag-index-hero">
+      <h2 class="tag-index-title"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> All Tags</h2>
+      <p class="tag-index-sub">Find sites by tag — pricing, type, features, and more</p>
+    </div>
+    <div class="tag-cloud" id="tagCloud">
+      <div style="width:100%;text-align:center;padding:40px"><span class="loading-spin"></span></div>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL='https://tiupkpabwuefclbrpaef.supabase.co';
+    const SUPABASE_ANON_KEY='sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r';
+    function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    function fav(url){try{const{hostname}=new URL(url);return'https://www.google.com/s2/favicons?domain='+hostname+'&sz=64'}catch{return''}}
+
+    function siteCardHTML(s){
+      const color=s.color||'#7c5cfc';
+      const imgSrc=fav(s.url);
+      const tagHTML=(s.tags||[]).map(t=>{
+        const bg=(s.tag_colors||{})[t]||'#6b7280';
+        return `<span class="tag" style="--tag-bg:${esc(bg)}">${esc(t)}</span>`;
+      }).join('');
+      return `<div class="card-wrap">
+        <a class="card" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" style="--card-color:${color}" aria-label="${esc(s.name)}">
+          <div class="card-top">
+            ${imgSrc?`<img class="card-favicon" src="${esc(imgSrc)}" alt="${esc(s.name)} favicon" width="22" height="22" loading="lazy">`:''}
+            <span class="card-name">${esc(s.name)}</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="card-desc">${esc(s.description)}</p>
+          <div class="card-footer">${tagHTML}</div>
+        </a>
+        <div class="card-actions">
+          ${s.slug?`<a class="info-btn" href="/site/${esc(s.slug)}/" aria-label="More info about ${esc(s.name)}"></a>`:''}
+        </div>
+      </div>`;
+    }
+
+    async function loadIndex(){
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_all_tags`,{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,'Content-Type':'application/json'},body:'{}'});
+      const tags = await res.json();
+      // tags is likely an array of {tag, count} or just strings — handle both
+      let items = [];
+      if(Array.isArray(tags) && tags.length && typeof tags[0]==='object' && tags[0].tag){
+        items = tags.filter(t=>t.site_count>=2).sort((a,b)=>b.site_count-a.site_count);
+      } else if(Array.isArray(tags)){
+        items = tags.map(t=>({tag:t,site_count:0}));
+      }
+      if(!items.length){ document.getElementById('tagCloud').innerHTML='<p style="color:var(--muted)">No tags found.</p>'; return; }
+      document.getElementById('tagCloud').innerHTML = items.map((t,i)=>`
+        <a class="tag-pill" href="/tag/${esc(t.tag)}/" style="animation-delay:${i*0.015}s">
+          <i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> ${esc(t.tag)}
+          ${t.site_count?`<span class="tag-pill-count">${t.site_count}</span>`:''}
+        </a>`).join('');
+      if(window.lucide){ lucide.createIcons(); }
+    }
+
+    async function loadTagDetail(slug){
+      const main = document.getElementById('main-content');
+      try{
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/sites?tags=cs.{${encodeURIComponent(slug)}}&status=eq.approved&select=id,name,url,description,tags,tag_colors,color,slug&order=sort_order.asc`,{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`}});
+        const sites = await res.json();
+        if(!Array.isArray(sites) || !sites.length){
+          main.innerHTML = `<div class="tag-index-wrap"><div style="text-align:center;padding:80px 20px">
+            <div style="font-size:3rem"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i></div>
+            <h1 style="font-family:var(--font-d);font-size:1.5rem;margin:12px 0 8px">No sites found for "${esc(slug)}"</h1>
+            <p style="color:var(--muted);font-size:.85rem">This tag may have been removed or the URL is incorrect.</p>
+            <a href="/tag/" style="display:inline-block;margin-top:20px;padding:9px 20px;border-radius:100px;background:var(--surface);border:1px solid var(--border2);color:var(--text2);text-decoration:none;font-size:.8rem;font-weight:600"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> All Tags</a>
+          </div></div>`;
+      if(window.lucide){lucide.createIcons();}
+          return;
+        }
+        document.title = `#${slug} — Nexo Hub`;
+        const desc = `${sites.length} curated sites tagged "${slug}" on Nexo Hub.`;
+        document.querySelector('meta[name="description"]').content = desc;
+        document.querySelector('link[rel="canonical"]').href = `https://app.nexorealm.org/tag/${esc(slug)}/`;
+        document.querySelector('meta[property="og:title"]').content = `#${slug} — Nexo Hub`;
+        document.querySelector('meta[property="og:description"]').content = desc;
+
+        main.innerHTML = `
+          <a href="/tag/" style="display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);text-decoration:none;margin-bottom:24px"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> All Tags</a>
+          <div class="tag-index-hero">
+            <h1 class="tag-index-title"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> ${esc(slug)}</h1>
+            <p class="tag-index-sub">${sites.length} curated site${sites.length!==1?'s':''}</p>
+          </div>
+          <div class="cat-grid" id="siteGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+            ${sites.map(siteCardHTML).join('')}
+          </div>`;
+      if(window.lucide){lucide.createIcons();}
+      }catch(e){
+        main.innerHTML = `<div class="tag-index-wrap"><p style="text-align:center;padding:60px 20px;color:var(--muted)">Could not load this tag right now. Please try again.</p></div>`;
+      }
+    }
+
+    function load(){
+      const slug = location.pathname.split('/').filter(p => p && p !== 'tag')[0] || '';
+      if(slug) loadTagDetail(decodeURIComponent(slug));
+      else loadIndex();
+    }
+    load();
+    document.addEventListener('DOMContentLoaded',function(){
+      var btn=document.getElementById('themeToggle');
+      if(btn)btn.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('nexhub_theme',n);});
+      var ham=document.getElementById('hamburger'),menu=document.getElementById('mobileMenu'),ov=document.getElementById('navOverlay');
+      function oM(){ham.classList.add('is-open');menu.classList.add('is-open');ov.classList.add('is-open');ham.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+      function cM(){ham.classList.remove('is-open');menu.classList.remove('is-open');ov.classList.remove('is-open');ham.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+      if(ham)ham.addEventListener('click',()=>ham.classList.contains('is-open')?cM():oM());
+      if(ov)ov.addEventListener('click',cM);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')cM();});
+    });
+  </script>
+  <script src="/pwa-register.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.24.0" defer></script>
+  <script>if(window.lucide){lucide.createIcons();}</script>
+  <script src="/guide.js?v=20260825-1" defer></script>
+<script src="/ads.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>About — Nexo Hub</title>
+  <meta name="description" content="About Nexo Hub — a hand-curated directory of 677+ essential websites built and maintained by Nexus."/>
+  <link rel="canonical" href="https://app.nexorealm.org/about/"/>
+  <meta property="og:title" content="About — Nexo Hub"/>
+  <meta property="og:description" content="Learn about Nexo Hub — the curated web directory built by Nexus."/>
+  <meta property="og:image:width" content="512"/>
+  <meta property="og:image:height" content="512"/>
+  <meta property="og:image:alt" content="About Nexo Hub"/>
+  <meta property="og:image" content="https://app.nexorealm.org/assets/logo-512.png"/>
+    <link rel="alternate" type="application/rss+xml" title="Nexo Hub — What's New" href="/feed.xml"/>
+  <meta name="theme-color" content="#4f7fff"/>
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="/assets/logo-192.png"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://tiupkpabwuefclbrpaef.supabase.co"/>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/style.css?v=20260716-5"/>
+  <style>
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+    .about-wrap {
+      position: relative; z-index: 1;
+      max-width: 760px; margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .75rem; color: var(--muted);
+      text-decoration: none; margin-bottom: 40px;
+      transition: color .18s, gap .18s;
+    }
+    .back-link:hover { color: var(--accent); gap: 10px; }
+
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 18px; margin-bottom: 52px;
+      animation: fadeUp .4s ease both;
+    }
+    @keyframes heroLogoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .hero-logo-wrap { animation: heroLogoFloat 3.6s ease-in-out infinite; }
+    .hero-logo-wrap img {
+      width: 80px; height: 80px; border-radius: 22px;
+      border: 1px solid var(--border2);
+      object-fit: cover;
+    }
+    .hero-title {
+      font-family: var(--font-d); font-size: clamp(1.8rem,5vw,2.6rem);
+      font-weight: 800; letter-spacing: -.04em; text-align: center;
+      color: var(--text);
+    }
+    .hero-sub {
+      font-size: .85rem; color: var(--muted); text-align: center;
+      line-height: 1.75; max-width: 480px;
+    }
+    .hero-stats {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 4px;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; gap: 3px; animation:countUp .4s ease both; }
+    .stat:nth-child(1){animation-delay:.1s} .stat:nth-child(2){animation-delay:.18s} .stat:nth-child(3){animation-delay:.26s}
+    .stat-val {
+      font-family: var(--font-d); font-size: 1.7rem; font-weight: 800; color: var(--accent);
+      transition: transform .2s;
+    }
+    .stat:hover .stat-val { transform:scale(1.1) }
+    .stat-lbl { font-size: .65rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+
+    .about-section {
+      margin-bottom: 44px;
+      animation: fadeUp .4s ease both;
+    }
+    .about-section:nth-child(2){animation-delay:.06s}
+    .about-section:nth-child(3){animation-delay:.1s}
+    .about-section:nth-child(4){animation-delay:.14s}
+    .about-section:nth-child(5){animation-delay:.18s}
+
+    .section-heading {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-d); font-size: 1.15rem; font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .section-heading-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent-dim); border: 1px solid var(--accent-dim2);
+      font-size: .95rem;
+    }
+    .about-text { font-size: .82rem; color: var(--text2); line-height: 1.8; }
+    .about-text + .about-text { margin-top: 10px; }
+    .about-text a { color: var(--accent); text-decoration: none; }
+    .about-text a:hover { text-decoration: underline; }
+
+    .criteria-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px; margin-top: 14px;
+    }
+    .criterion {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 14px;
+      display: flex; gap: 10px; align-items: flex-start;
+      transition: border-color .18s, transform .18s, background .18s, box-shadow .18s;
+      animation: cardIn .4s ease both;
+    }
+    .criterion:nth-child(1){animation-delay:.02s} .criterion:nth-child(2){animation-delay:.06s}
+    .criterion:nth-child(3){animation-delay:.10s} .criterion:nth-child(4){animation-delay:.14s}
+    .criterion:nth-child(5){animation-delay:.18s} .criterion:nth-child(6){animation-delay:.22s}
+    .criterion:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-3px); box-shadow:var(--shadow-sm) }
+    .criterion:hover .criterion-icon { animation:wiggle .4s ease }
+    .criterion-icon { font-size: 1.1rem; margin-top: 1px; flex-shrink: 0; display:inline-block }
+    .criterion-text { font-size: .76rem; color: var(--text2); line-height: 1.6; }
+    .criterion-text strong { display: block; color: var(--text); font-size: .8rem; margin-bottom: 2px; }
+
+    .roadmap { display: flex; flex-direction: column; gap: 0; margin-top: 14px; position: relative; }
+    .roadmap::before {
+      content:''; position:absolute; left:17px; top:20px; bottom:20px; width:2px;
+      background: var(--border2); border-radius: 2px;
+    }
+    .roadmap-item { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; animation:fadeIn .4s ease both; }
+    .roadmap-item:nth-child(1){animation-delay:.04s} .roadmap-item:nth-child(2){animation-delay:.1s}
+    .roadmap-item:nth-child(3){animation-delay:.16s} .roadmap-item:nth-child(4){animation-delay:.22s}
+    .roadmap-dot {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; position: relative; z-index: 1;
+      background: var(--surface); border: 1px solid var(--border2);
+      transition: transform .2s;
+    }
+    .roadmap-item:hover .roadmap-dot { transform:scale(1.12) }
+    .roadmap-dot.done { background: rgba(34,197,94,.1); border-color: rgba(34,197,94,.35); }
+    .roadmap-dot.active { background: var(--accent-dim); border-color: var(--accent); animation:dotPulse 2s ease-in-out infinite; }
+    .roadmap-body { padding-top: 5px; }
+    .roadmap-title { font-family: var(--font-d); font-size: .85rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .roadmap-desc  { font-size: .73rem; color: var(--text2); line-height: 1.6; }
+
+    .cta-block {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: 36px 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); text-align: center;
+    }
+    .cta-title { font-family: var(--font-d); font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; }
+    .cta-sub   { font-size: .8rem; color: var(--text2); line-height: 1.75; max-width: 420px; }
+    .cta-btns  { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 20px; border-radius: 100px;
+      font-size: .78rem; font-weight: 600;
+      text-decoration: none; transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+    }
+    .cta-btn-primary {
+      background: var(--accent); color: #fff; border: none;
+    }
+    .cta-btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,127,255,.3); }
+    .cta-btn-primary:active { transform: translateY(0) scale(.96) }
+    .cta-btn-secondary {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border2);
+    }
+    .cta-btn-secondary:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cta-btn-secondary:active { transform: translateY(0) scale(.96) }
+
+    @media(max-width:600px) {
+      .about-wrap { padding: 20px 14px 80px; }
+      .hero-stats { gap: 14px; }
+      .criteria-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Social icons */
+    .social-icons {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .social-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; transition: transform .18s ease, box-shadow .18s ease, opacity .18s;
+      flex-shrink: 0;
+    }
+    .social-icon svg { width: 21px; height: 21px; }
+    .social-icon:hover { transform: translateY(-3px) scale(1.06); box-shadow: var(--shadow-sm); }
+    .social-icon:active { transform: translateY(-1px) scale(.98); }
+    .social-icon--discord  { background: #5865F2; }
+    .social-icon--x        { background: #000000; }
+    .contact-email-line {
+      text-align: center; font-size: .78rem; color: var(--muted);
+      margin-top: 16px;
+    }
+    .contact-email-line a { color: var(--accent); text-decoration: none; }
+    .contact-email-line a:hover { text-decoration: underline; }
+    .social-icon--instagram{ background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .social-icon--youtube  { background: #FF0000; }
+    .social-icon--twitch   { background: #9146FF; }
+    .social-icon--tiktok   { background: #010101; }
+  </style>
+  <script src="/nexo-prefs.js"></script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Nexo Hub",
+  "url": "https://app.nexorealm.org/about/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nexo Hub",
+    "url": "https://app.nexorealm.org/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Nexo Hub home">
+        <img src="/assets/logo.png" alt="Nexo Hub logo" class="logo-img" width="36" height="36" loading="eager" decoding="async"/>
+        <span class="logo-text">Nexo Hub</span>
+      </a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <a href="/" class="submit-nav-btn" style="gap:7px">
+          <span aria-hidden="true"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i></span> Back to Hub
+        </a>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+          <span class="theme-icon theme-icon-dark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-icon theme-icon-light" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-menu" id="mobileMenu" aria-hidden="true">
+    <div class="nav-menu-inner">
+      <nav class="nav-menu-links" aria-label="Site navigation">
+        <a href="/" class="nav-link"><i data-lucide="home" class="lucide-ico" aria-hidden="true"></i> Home</a>
+        <a href="/category/" class="nav-link"><i data-lucide="layout-grid" class="lucide-ico" aria-hidden="true"></i> Categories</a>
+        <a href="/tag/" class="nav-link"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> Tags</a>
+        <a href="/tools/" class="nav-link"><i data-lucide="wrench" class="lucide-ico" aria-hidden="true"></i> Web Tools</a>
+        <a href="/leaderboard/" class="nav-link"><i data-lucide="trophy" class="lucide-ico" aria-hidden="true"></i> Leaderboard</a>
+        <a href="/new/" class="nav-link"><i data-lucide="sparkles" class="lucide-ico" aria-hidden="true"></i> What's New</a>
+        <a href="/blog/" class="nav-link"><i data-lucide="newspaper" class="lucide-ico" aria-hidden="true"></i> Blog</a>
+        <a href="/contact/" class="nav-link"><i data-lucide="send" class="lucide-ico" aria-hidden="true"></i> Submit a Site</a>
+        <a href="/about/" class="nav-link nav-link--active"><i data-lucide="user" class="lucide-ico" aria-hidden="true"></i> About</a>
+        <a href="/donate/" class="nav-link"><i data-lucide="heart" class="lucide-ico" aria-hidden="true"></i> Donate</a>
+        <a href="/settings/" class="nav-link"><i data-lucide="settings" class="lucide-ico" aria-hidden="true"></i> Settings</a>
+        <a href="/pages/admin/" class="nav-link" id="adminNavLink" style="display:none"><i data-lucide="settings" class="lucide-ico" aria-hidden="true"></i> Admin</a>
+      </nav>
+      <div class="nav-menu-footer"><span>Nexo Hub by <code>Nexus</code></span></div>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <div class="about-wrap" id="main-content">
+    <a href="/" class="back-link"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> Back to Nexo Hub</a>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-logo-wrap">
+        <img src="/assets/logo.png" alt="Nexo Hub"/>
+      </div>
+      <h1 class="hero-title">About Nexo Hub</h1>
+      <p class="hero-sub">A handpicked, no-BS directory of the internet's most useful tools, resources, and sites — built so you never have to hunt again.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">677+</span><span class="stat-lbl">Curated Sites</span></div>
+        <div class="stat"><span class="stat-val">35</span><span class="stat-lbl">Categories</span></div>
+        <div class="stat"><span class="stat-val">1</span><span class="stat-lbl">Builder</span></div>
+      </div>
+
+      <div class="social-icons" aria-label="Follow Nexo Hub on social media">
+        <a href="https://discord.gg/NTFhj44pXR" class="social-icon social-icon--discord" aria-label="Join the Nexo Hub Discord" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 5.3A17.5 17.5 0 0 0 15.9 4c-.2.4-.5.9-.6 1.3a16 16 0 0 0-4.6 0A9 9 0 0 0 10 4a17.6 17.6 0 0 0-4.4 1.4C2.9 9.4 2.2 13.3 2.5 17.1a17.6 17.6 0 0 0 5.4 2.8c.4-.6.8-1.3 1.1-2a11 11 0 0 1-1.8-.9l.4-.3a12.6 12.6 0 0 0 10.8 0l.4.3c-.6.3-1.2.6-1.8.9.3.7.7 1.4 1.1 2a17.5 17.5 0 0 0 5.4-2.8c.4-4.4-.7-8.3-3.2-11.8ZM9.7 14.7c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/itsnexoria/" class="social-icon social-icon--instagram" aria-label="Follow Nexo Hub on Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        </a>
+        <a href="https://x.com/itsnexoria" class="social-icon social-icon--x" aria-label="Follow Nexo Hub on X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.5h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-5.9 6.8H2.4l7.7-8.8L1.9 2.5h6.8l4.7 6.3 5.5-6.3Zm-1.2 17.5h1.8L7.4 4.4H5.5l12.2 15.6Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@itsnexoria" class="social-icon social-icon--youtube" aria-label="Subscribe to Nexo Hub on YouTube" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.2-.4-4.7a3 3 0 0 0-2.1-2.1C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.5.4A3 3 0 0 0 2.4 7.3C2 8.8 2 12 2 12s0 3.2.4 4.7a3 3 0 0 0 2.1 2.1c1.6.4 7.5.4 7.5.4s5.9 0 7.5-.4a3 3 0 0 0 2.1-2.1c.4-1.5.4-4.7.4-4.7Z"/><path d="M10 15.2 15.5 12 10 8.8v6.4Z" fill="var(--card,#111)"/></svg>
+        </a>
+        <a href="https://www.twitch.tv/nxrealm08" class="social-icon social-icon--twitch" aria-label="Watch Nexo Hub on Twitch" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3 3 6.5v13h5V22l3.5-2.5H15L21 14V3H4Zm15 10-3 3h-3.5L10 18v-2H6.5V5H19v8Z"/><path d="M16 8h-1.7v4.5H16V8ZM12.2 8h-1.7v4.5h1.7V8Z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@nxrealm08" class="social-icon social-icon--tiktok" aria-label="Follow Nexo Hub on TikTok" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.6 4.6 0 0 1-3.3-3.5h-3.1v13.4a2.6 2.6 0 1 1-1.9-2.5V9.9a5.8 5.8 0 1 0 5 5.7V9.4a7.7 7.7 0 0 0 4.5 1.4V7.7a4.6 4.6 0 0 1-1.2-1.9Z"/></svg>
+        </a>
+      </div>
+      <p class="contact-email-line">Or reach us by email: <a href="mailto:support@nexorealm.org">support@nexorealm.org</a></p>
+    </div>
+
+    <!-- What is Nexo Hub -->
+    <div class="about-section">
+      <h2 class="section-heading">
+        <span class="section-heading-icon"><i data-lucide="sparkle" class="lucide-ico" aria-hidden="true"></i></span>
+        What is Nexo Hub?
+      </h2>
+      <p class="about-text">Nexo Hub is a curated web directory built and maintained by <strong>Nexus</strong>, a developer and creator from South Africa. It started as a personal bookmarks page and grew into a full-blown searchable hub of 677+ sites organised into 35 categories — from AI tools and dev resources to gaming, anime, music, and finance.</p>
+      <p class="about-text" style="margin-top:12px">The goal is simple: cut through the noise. Every site listed here has been personally visited and verified. No ads, no sponsored placements, no algorithmic filler — just genuine tools worth your time.</p>
+    </div>
+
+    <!-- Selection Criteria -->
+    <div class="about-section">
+      <h2 class="section-heading">
+        <span class="section-heading-icon"><i data-lucide="target" class="lucide-ico" aria-hidden="true"></i></span>
+        How Sites Are Selected
+      </h2>
+      <p class="about-text">Every site goes through a quick but honest check before it's added. Here's what we look for:</p>
+      <div class="criteria-grid">
+        <div class="criterion">
+          <span class="criterion-icon"><i data-lucide="circle-check" class="lucide-ico" aria-hidden="true"></i></span>
+          <div class="criterion-text"><strong>Actually Useful</strong>Does it solve a real problem or save time?</div>
+        </div>
+        <div class="criterion">
+          <span class="criterion-icon"><i data-lucide="rocket" class="lucide-ico" aria-hidden="true"></i></span>
+          <div class="criterion-text"><strong>Works Well</strong>Fast, functional, and not broken.</div>
+        </div>
+        <div class="criterion">
+          <span class="criterion-icon">🆓</span>
+          <div class="criterion-text"><strong>Accessible</strong>Free tier or free access — paywalls only if worth it.</div>
+        </div>
+        <div class="criterion">
+          <span class="criterion-icon"><i data-lucide="lock" class="lucide-ico" aria-hidden="true"></i></span>
+          <div class="criterion-text"><strong>Safe</strong>No malware, shady redirects, or sketchy data practices.</div>
+        </div>
+        <div class="criterion">
+          <span class="criterion-icon"><i data-lucide="globe" class="lucide-ico" aria-hidden="true"></i></span>
+          <div class="criterion-text"><strong>Broadly Useful</strong>Not just niche — something others would actually want.</div>
+        </div>
+        <div class="criterion">
+          <span class="criterion-icon"><i data-lucide="palette" class="lucide-ico" aria-hidden="true"></i></span>
+          <div class="criterion-text"><strong>Worth Bookmarking</strong>Would I actually come back to this?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="about-section">
+      <h2 class="section-heading">
+        <span class="section-heading-icon"><i data-lucide="map" class="lucide-ico" aria-hidden="true"></i></span>
+        What's Coming
+      </h2>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <div class="roadmap-dot done"><i data-lucide="check" class="lucide-ico" aria-hidden="true"></i></div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">Per-category JSON architecture</div>
+            <div class="roadmap-desc">Parallel loading of all category data for near-instant load times.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot done"><i data-lucide="check" class="lucide-ico" aria-hidden="true"></i></div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">Favourites with localStorage</div>
+            <div class="roadmap-desc">Star any site and it pins to your personal Favourites tab.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot done"><i data-lucide="check" class="lucide-ico" aria-hidden="true"></i></div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">Light / Dark mode</div>
+            <div class="roadmap-desc">Full theme switching with preference saved across sessions.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot active">▶</div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">Visit counters</div>
+            <div class="roadmap-desc">Local click tracking so you can see which sites you use the most.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">○</div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">User ratings</div>
+            <div class="roadmap-desc">Thumbs up/down voting to surface the community's top picks.</div>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">○</div>
+          <div class="roadmap-body">
+            <div class="roadmap-title">300+ sites</div>
+            <div class="roadmap-desc">Continuously expanding the directory with quality submissions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="about-section">
+      <div class="cta-block">
+        <div class="cta-title">Know a site that should be here?</div>
+        <p class="cta-sub">Nexo Hub grows through community suggestions. If you've found a tool worth sharing, submit it and Nexus will review it personally.</p>
+        <div class="cta-btns">
+          <a href="/contact/" class="cta-btn cta-btn-primary"><i data-lucide="send" class="lucide-ico" aria-hidden="true"></i> Submit a Site</a>
+          <a href="/" class="cta-btn cta-btn-secondary"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> Back to Hub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <span>Nexo Hub — Your digital command center</span>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/tools/">Tools</a>
+      <a href="/contact/">Submit</a>
+      <a href="/donate/">Donate</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+    <span>Built by <code>Nexus</code> <i data-lucide="heart" class="lucide-ico" aria-hidden="true"></i></span>
+  </footer>
+
+  <script>
+    (function(){ var t=localStorage.getItem('nexhub_theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();
+    document.addEventListener('DOMContentLoaded',function(){
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click',function(){
+        var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        document.documentElement.setAttribute('data-theme',next);
+        localStorage.setItem('nexhub_theme',next);
+      });
+      var ham=document.getElementById('hamburger'),menu=document.getElementById('mobileMenu'),ov=document.getElementById('navOverlay');
+      function openM(){ham.classList.add('is-open');menu.classList.add('is-open');ov.classList.add('is-open');ham.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+      function closeM(){ham.classList.remove('is-open');menu.classList.remove('is-open');ov.classList.remove('is-open');ham.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+      if(ham){ham.addEventListener('click',function(){ham.classList.contains('is-open')?closeM():openM();});}
+      if(ov){ov.addEventListener('click',closeM);}
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+    });
+
+    /* Reveal the Admin sidebar link if this browser has a verified admin key
+       stored from a previous /pages/admin/ login. Public visitors never see it. */
+    (function(){
+      var link = document.getElementById('adminNavLink');
+      if(!link) return;
+      var key = sessionStorage.getItem('nexohub_admin_key') || localStorage.getItem('nexohub_admin_key');
+      if(!key) return;
+      fetch('https://tiupkpabwuefclbrpaef.supabase.co/rest/v1/rpc/check_admin_key_status', {
+        method: 'POST',
+        headers: {
+          'apikey': 'sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r',
+          'Authorization': 'Bearer sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ input_key: key })
+      }).then(function(res){
+        if(!res.ok) return;
+        return res.json();
+      }).then(function(ok){
+        if(ok === true) link.style.display = '';
+      }).catch(function(){});
+    })();
+  </script>
+  <script src="/pwa-register.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.24.0" defer></script>
+  <script>if(window.lucide){lucide.createIcons();}</script>
+  <script src="/guide.js?v=20260825-1" defer></script>
+</body>
+</html>

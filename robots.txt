@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /pages/admin/
+Disallow: /contact/
+Disallow: /settings/
+
+Sitemap: https://app.nexorealm.org/sitemap.xml
+Sitemap: https://app.nexorealm.org/sitemap-sites.xml

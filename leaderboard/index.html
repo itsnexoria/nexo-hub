@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Leaderboard — Nexo Hub</title>
+  <meta name="description" content="Nexo Hub Leaderboard — top contributors, most-visited sites, and the community's most-saved finds."/>
+  <link rel="canonical" href="https://app.nexorealm.org/leaderboard/"/>
+  <meta property="og:title" content="Leaderboard — Nexo Hub"/>
+  <meta property="og:description" content="Top contributors to Nexo Hub."/>
+  <meta property="og:image:width" content="512"/>
+  <meta property="og:image:height" content="512"/>
+  <meta property="og:image:alt" content="Nexo Hub Leaderboard"/>
+  <meta property="og:image" content="https://app.nexorealm.org/assets/logo-512.png"/>
+    <link rel="alternate" type="application/rss+xml" title="Nexo Hub — What's New" href="/feed.xml"/>
+  <meta name="theme-color" content="#4f7fff"/>
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="apple-touch-icon" href="/assets/logo-192.png"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://tiupkpabwuefclbrpaef.supabase.co"/>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/style.css?v=20260716-5"/>
+  <style>
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+    @keyframes cardIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    @keyframes spin { to { transform:rotate(360deg) } }
+    @keyframes popScale { 0%{transform:scale(.85);opacity:0} 100%{transform:scale(1);opacity:1} }
+
+    .lb-wrap {
+      position: relative; z-index: 1;
+      max-width: 680px; margin: 0 auto;
+      padding: 40px 24px 100px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .75rem; color: var(--muted);
+      text-decoration: none; margin-bottom: 36px;
+      transition: color .18s, gap .18s;
+    }
+    .back-link:hover { color: var(--accent); gap: 10px; }
+
+    .lb-hero { text-align: center; margin-bottom: 36px; animation: fadeUp .4s ease both; }
+    .lb-icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .lb-title {
+      font-family: var(--font-d); font-size: clamp(1.7rem,4vw,2.3rem);
+      font-weight: 800; letter-spacing: -.03em; margin:0 0 8px;
+    }
+    .lb-sub { font-size: .85rem; color: var(--text2); line-height: 1.6; max-width: 460px; margin: 0 auto; }
+
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+    .lb-row {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 14px 18px;
+      animation: cardIn .3s ease both;
+      transition: border-color .2s, transform .15s;
+    }
+    .lb-row:hover { border-color: var(--border2); transform: translateY(-1px); }
+    .lb-row.top3 { border-color: var(--accent-dim2); background: var(--accent-dim); }
+
+    .lb-rank {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-d); font-weight: 800; font-size: .95rem;
+      background: var(--bg3); color: var(--text2);
+    }
+    .lb-row.rank-1 .lb-rank { background: linear-gradient(135deg,#ffd700,#ffb700); color: #1a1a1a; animation: popScale .4s cubic-bezier(.34,1.56,.64,1) both; }
+    .lb-row.rank-2 .lb-rank { background: linear-gradient(135deg,#e8e8e8,#c0c0c0); color: #1a1a1a; }
+    .lb-row.rank-3 .lb-rank { background: linear-gradient(135deg,#cd7f32,#b06a2a); color: #fff; }
+
+    .lb-name { flex: 1; font-family: var(--font-d); font-weight: 700; font-size: .95rem; }
+    .lb-count {
+      font-family: var(--font-m); font-size: .8rem; color: var(--accent); font-weight: 700;
+      background: var(--accent-dim); padding: 4px 12px; border-radius: 100px; white-space: nowrap;
+    }
+
+    .lb-loading { display: flex; justify-content: center; padding: 60px 0; }
+    .loading-spin {
+      display: inline-block; width: 24px; height: 24px;
+      border: 3px solid var(--border2); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    .lb-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .lb-empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: .4; }
+
+    .lb-cta {
+      margin-top: 32px; text-align: center; padding: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); animation: fadeUp .4s .1s ease both;
+    }
+    .lb-cta p { font-size: .82rem; color: var(--text2); margin-bottom: 14px; }
+    .lb-cta a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 20px; border-radius: 100px;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-family: var(--font-m); font-size: .82rem; font-weight: 700;
+      transition: background .18s, transform .15s;
+    }
+    .lb-cta a:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* ── LEADERBOARD TABS ─────────────────── */
+    .lb-tabs {
+      display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap;
+      animation: fadeUp .4s .05s ease both;
+    }
+    .lb-tab {
+      padding: 8px 18px; border-radius: 100px; cursor: pointer;
+      border: 1px solid var(--border2); background: var(--surface);
+      font-family: var(--font-m); font-size: .78rem; font-weight: 600; color: var(--muted);
+      transition: all .18s;
+    }
+    .lb-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .lb-tab.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+    /* Site rows in Most Visited / Most Saved tabs */
+    .lb-site-favicon { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; background: var(--bg3); }
+    .lb-site-info { flex: 1; min-width: 0; }
+    .lb-site-name { font-family: var(--font-d); font-weight: 700; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-site-cat { font-size: .7rem; color: var(--muted); margin-top: 1px; }
+    .lb-row a { color: inherit; text-decoration: none; }
+    .lb-row a:hover .lb-site-name { color: var(--accent); }
+  </style>
+  <script src="/nexo-prefs.js"></script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Leaderboard \u2014 Nexo Hub",
+  "url": "https://app.nexorealm.org/leaderboard/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Nexo Hub",
+    "url": "https://app.nexorealm.org/"
+  }
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Nexo Hub home">
+        <img src="/assets/logo.png" alt="Nexo Hub logo" class="logo-img" width="36" height="36" loading="eager" decoding="async"/>
+        <span class="logo-text">Nexo Hub</span>
+      </a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+        <a href="/" class="submit-nav-btn" style="gap:7px">
+          <span aria-hidden="true"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i></span> Back to Hub
+        </a>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+          <span class="theme-icon theme-icon-dark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="theme-icon theme-icon-light" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+          <span class="ham-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-menu" id="mobileMenu" aria-hidden="true">
+    <div class="nav-menu-inner">
+      <nav class="nav-menu-links" aria-label="Site navigation">
+        <a href="/" class="nav-link"><i data-lucide="home" class="lucide-ico" aria-hidden="true"></i> Home</a>
+        <a href="/category/" class="nav-link"><i data-lucide="layout-grid" class="lucide-ico" aria-hidden="true"></i> Categories</a>
+        <a href="/tag/" class="nav-link"><i data-lucide="tag" class="lucide-ico" aria-hidden="true"></i> Tags</a>
+        <a href="/tools/" class="nav-link"><i data-lucide="wrench" class="lucide-ico" aria-hidden="true"></i> Web Tools</a>
+        <a href="/leaderboard/" class="nav-link nav-link--active"><i data-lucide="trophy" class="lucide-ico" aria-hidden="true"></i> Leaderboard</a>
+        <a href="/new/" class="nav-link"><i data-lucide="sparkles" class="lucide-ico" aria-hidden="true"></i> What's New</a>
+        <a href="/blog/" class="nav-link"><i data-lucide="newspaper" class="lucide-ico" aria-hidden="true"></i> Blog</a>
+        <a href="/contact/" class="nav-link"><i data-lucide="send" class="lucide-ico" aria-hidden="true"></i> Submit a Site</a>
+        <a href="/about/" class="nav-link"><i data-lucide="user" class="lucide-ico" aria-hidden="true"></i> About</a>
+        <a href="/donate/" class="nav-link"><i data-lucide="heart" class="lucide-ico" aria-hidden="true"></i> Donate</a>
+        <a href="/settings/" class="nav-link"><i data-lucide="settings" class="lucide-ico" aria-hidden="true"></i> Settings</a>
+        <a href="/pages/admin/" class="nav-link" id="adminNavLink" style="display:none"><i data-lucide="settings" class="lucide-ico" aria-hidden="true"></i> Admin</a>
+      </nav>
+      <div class="nav-menu-footer"><span>Nexo Hub by <code>Nexus</code></span></div>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main class="lb-wrap" id="main-content">
+    <a href="/" class="back-link"><i data-lucide="arrow-left" class="lucide-ico" aria-hidden="true"></i> Back to Nexo Hub</a>
+
+    <div class="lb-hero">
+      <div class="lb-icon"><i data-lucide="trophy" class="lucide-ico" aria-hidden="true"></i></div>
+      <h1 class="lb-title">Leaderboard</h1>
+      <p class="lb-sub">Top contributors, most-visited sites, and community favourites.</p>
+    </div>
+
+    <div class="lb-tabs">
+      <button class="lb-tab active" onclick="switchTab('contributors',this)"><i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i> Top Contributors</button>
+      <button class="lb-tab" onclick="switchTab('visited',this)"><i data-lucide="eye" class="lucide-ico" aria-hidden="true"></i> Most Visited</button>
+      <button class="lb-tab" onclick="switchTab('saved',this)"><i data-lucide="star" class="lucide-ico" aria-hidden="true"></i> Most Saved</button>
+    </div>
+
+    <div id="lbList">
+      <div class="lb-loading"><span class="loading-spin"></span></div>
+    </div>
+
+    <div class="lb-cta">
+      <p>Know a great site that's not listed yet?</p>
+      <a href="/contact/"><i data-lucide="send" class="lucide-ico" aria-hidden="true"></i> Submit a Site</a>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://tiupkpabwuefclbrpaef.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r';
+    const FAVS_KEY = 'nexhub_favs';
+
+    function esc(s) {
+      return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fav(url){ try{ return 'https://www.google.com/s2/favicons?domain='+new URL(url).hostname+'&sz=32'; }catch{ return ''; } }
+    function getFavs(){ try{ return new Set(JSON.parse(localStorage.getItem(FAVS_KEY)||'[]')); }catch{ return new Set(); } }
+
+    let activeTab = 'contributors';
+
+    function switchTab(tab, btn){
+      activeTab = tab;
+      document.querySelectorAll('.lb-tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      loadTab(tab);
+    }
+
+    async function loadTab(tab){
+      const list = document.getElementById('lbList');
+      list.innerHTML = `<div class="lb-loading"><span class="loading-spin"></span></div>`;
+      try{
+        if(tab === 'contributors') await loadContributors();
+        else if(tab === 'visited') await loadMostVisited();
+        else await loadMostSaved();
+      }catch{
+        list.innerHTML = `<div class="lb-empty"><div class="lb-empty-icon"><i data-lucide="alert-triangle" class="lucide-ico" aria-hidden="true"></i></div><p>Failed to load — please refresh.</p></div>`;
+      if(window.lucide){lucide.createIcons();}
+      }
+    }
+
+    /* ── TAB 1: TOP CONTRIBUTORS ── */
+    async function loadContributors(){
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_submitter_leaderboard`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ result_limit: 25 })
+      });
+      if(!res.ok) throw new Error();
+      const rows = await res.json();
+      const list = document.getElementById('lbList');
+      if(!rows.length){
+        list.innerHTML = `<div class="lb-empty"><div class="lb-empty-icon"><i data-lucide="sprout" class="lucide-ico" aria-hidden="true"></i></div><p>No contributors yet — be the first!</p></div>`;
+      if(window.lucide){lucide.createIcons();}
+        return;
+      }
+      list.innerHTML = `<div class="lb-list">${rows.map((r,i) => {
+        const rank = i+1;
+        const medal = rank===1?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank===2?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank===3?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank;
+        return `
+        <div class="lb-row rank-${rank}${rank<=3?' top3':''}">
+          <div class="lb-rank">${medal}</div>
+          <div class="lb-name">${esc(r.submitted_by_name)}</div>
+          <div class="lb-count">${r.approved_count} site${r.approved_count!==1?'s':''}</div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    /* ── TAB 2: MOST VISITED ── */
+    async function loadMostVisited(){
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_top_sites_by_visits`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_limit: 25 })
+      });
+      if(!res.ok) throw new Error();
+      const rows = await res.json();
+      renderSiteRows(rows, r => `${r.visit_count.toLocaleString()} visit${r.visit_count!==1?'s':''}`);
+    }
+
+    /* ── TAB 3: MOST SAVED ── */
+    async function loadMostSaved(){
+      /* Favourites are stored locally — we rank by how many times a URL appears
+         across all users' localStorage by using the global visit_counts table
+         which records all visits, and cross-reference with server-side site data.
+         Since saves are client-side only, we use the user's own saves as a proxy
+         and rank by global visit count as a fallback. */
+      const favs = getFavs();
+      const favsArr = [...favs];
+
+      if(!favsArr.length){
+        // No local favs — show globally most-visited as a fallback
+        document.getElementById('lbList').innerHTML = `
+          <div class="lb-empty">
+            <div class="lb-empty-icon"><i data-lucide="star" class="lucide-ico" aria-hidden="true"></i></div>
+            <p>Save sites on the homepage to see your personal list here.<br/>
+            Showing globally trending sites instead:</p>
+          </div>`;
+        await loadMostVisited();
+        return;
+      }
+
+      // Fetch the saved sites' data from Supabase
+      const urlList = favsArr.slice(0,25).map(u=>`"${encodeURIComponent(u)}"`).join(',');
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/sites?select=name,url,slug,category,color&status=eq.approved&url=in.(${favsArr.slice(0,25).join(',')})`, {
+        headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` }
+      });
+      if(!res.ok) throw new Error();
+      const sites = await res.json();
+
+      // Sort in the order they appear in favs
+      const ordered = favsArr.map(url => sites.find(s=>s.url===url)).filter(Boolean);
+      renderSiteRows(ordered.map((s,i) => ({...s, visit_count: favsArr.length - i})),
+        (r,i) => `Saved #${i+1}`);
+    }
+
+    function renderSiteRows(rows, metaFn){
+      const list = document.getElementById('lbList');
+      if(!rows.length){
+        list.innerHTML = `<div class="lb-empty"><div class="lb-empty-icon"><i data-lucide="bar-chart-3" class="lucide-ico" aria-hidden="true"></i></div><p>No data yet — start browsing!</p></div>`;
+      if(window.lucide){lucide.createIcons();}
+        return;
+      }
+      list.innerHTML = `<div class="lb-list">${rows.map((r,i) => {
+        const rank = i+1;
+        const medal = rank===1?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank===2?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank===3?'<i data-lucide="medal" class="lucide-ico" aria-hidden="true"></i>':rank;
+        const href = r.slug ? `/site/${r.slug}/` : r.url;
+        const isExt = !r.slug;
+        return `
+        <div class="lb-row rank-${rank}${rank<=3?' top3':''}">
+          <div class="lb-rank">${medal}</div>
+          <img class="lb-site-favicon" src="${esc(fav(r.url))}" alt="${esc(r.name)} favicon" loading="lazy" onerror="this.style.display='none'"/>
+          <div class="lb-site-info">
+            <a href="${esc(href)}" ${isExt?'target="_blank" rel="noopener noreferrer"':''}>
+              <div class="lb-site-name">${esc(r.name)}</div>
+              <div class="lb-site-cat">${esc(r.category)}</div>
+            </a>
+          </div>
+          <div class="lb-count">${esc(metaFn(r, i))}</div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    loadTab('contributors');
+  </script>
+
+  <script>
+    (function(){ var t=localStorage.getItem('nexhub_theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();
+    document.addEventListener('DOMContentLoaded',function(){
+      var btn=document.getElementById('themeToggle');
+      if(btn) btn.addEventListener('click',function(){
+        var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        document.documentElement.setAttribute('data-theme',next);
+        localStorage.setItem('nexhub_theme',next);
+      });
+      var ham=document.getElementById('hamburger'),menu=document.getElementById('mobileMenu'),ov=document.getElementById('navOverlay');
+      function openM(){ham.classList.add('is-open');menu.classList.add('is-open');ov.classList.add('is-open');ham.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+      function closeM(){ham.classList.remove('is-open');menu.classList.remove('is-open');ov.classList.remove('is-open');ham.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+      if(ham){ham.addEventListener('click',function(){ham.classList.contains('is-open')?closeM():openM();});}
+      if(ov){ov.addEventListener('click',closeM);}
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+    });
+
+    /* Reveal the Admin sidebar link if this browser has a verified admin key
+       stored from a previous /pages/admin/ login. Public visitors never see it. */
+    (function(){
+      var link = document.getElementById('adminNavLink');
+      if(!link) return;
+      var key = sessionStorage.getItem('nexohub_admin_key') || localStorage.getItem('nexohub_admin_key');
+      if(!key) return;
+      fetch('https://tiupkpabwuefclbrpaef.supabase.co/rest/v1/rpc/check_admin_key_status', {
+        method: 'POST',
+        headers: {
+          'apikey': 'sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r',
+          'Authorization': 'Bearer sb_publishable_Ut5Qh9mJNfK3qaltXgCH6g_Phryct7r',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ input_key: key })
+      }).then(function(res){
+        if(!res.ok) return;
+        return res.json();
+      }).then(function(ok){
+        if(ok === true) link.style.display = '';
+      }).catch(function(){});
+    })();
+  </script>
+  <script src="/pwa-register.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.24.0" defer></script>
+  <script>if(window.lucide){lucide.createIcons();}</script>
+  <script src="/guide.js?v=20260825-1" defer></script>
+<script src="/ads.js?v=2" defer></script>
+</body>
+</html>
